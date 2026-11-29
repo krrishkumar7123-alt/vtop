@@ -187,7 +187,8 @@
       "earned": 42
     },
     "cgpa": 8.56,
-    "passwordHash": "$2a$10$sGUK3cXq2fWlJgq/Xz.jTuO5Av8G7Coe7DZWx7BnFEYbYzLYOQk5."
+    "passwordHash": "$2a$10$sGUK3cXq2fWlJgq/Xz.jTuO5Av8G7Coe7DZWx7BnFEYbYzLYOQk5.",
+    "_id": "25BCE10137"
   },
   {
     "registerNumber": "DEMO0002",
@@ -355,7 +356,8 @@
       "earned": 20
     },
     "cgpa": 8.12,
-    "passwordHash": "$2a$10$dNeLY7CxKkB1tdPi2cA6kOEdCtYBBuBxfKvdrQk3Ydsbizu1HUEAC"
+    "passwordHash": "$2a$10$dNeLY7CxKkB1tdPi2cA6kOEdCtYBBuBxfKvdrQk3Ydsbizu1HUEAC",
+    "_id": "DEMO0002"
   },
   {
     "registerNumber": "DEMO0003",
@@ -523,7 +525,8 @@
       "earned": 18
     },
     "cgpa": 7.45,
-    "passwordHash": "$2a$10$1f0YlDi2J.1nNsHPowJc4.MBnCsIuZtxgt0WYQ1hZe7wLhp9qc6JO"
+    "passwordHash": "$2a$10$1f0YlDi2J.1nNsHPowJc4.MBnCsIuZtxgt0WYQ1hZe7wLhp9qc6JO",
+    "_id": "DEMO0003"
   },
   {
     "registerNumber": "ADMIN",
@@ -587,6 +590,7 @@
       "earned": 0
     },
     "cgpa": 0,
-    "passwordHash": "$2a$10$6coIsuSpb/VwnCyylYZ22.wheHDWEOUuU4uq/PlITkGczVZSNY7ly"
+    "passwordHash": "$2a$10$6coIsuSpb/VwnCyylYZ22.wheHDWEOUuU4uq/PlITkGczVZSNY7ly",
+    "_id": "ADMIN"
   }
 ]

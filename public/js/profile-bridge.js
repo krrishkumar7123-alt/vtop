@@ -41,8 +41,6 @@
             currentStudent = student;
             populateProfile(student);
             setupPhotoUpload();
-            setupHeaderEdit();
-            setupAccordionEdits();
         })
         .catch(function() {
             window.location.href = '/login.html?error=Session+expired.+Please+login+again.';
