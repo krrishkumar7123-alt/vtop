@@ -166,4 +166,69 @@
             }
         }, 1000);
     })();
+    // Mobile hamburger button handler (getButtonBar)
+    window.getButtonBar = function() {
+        var sidePanel = document.getElementById('sidePanel');
+        if (!sidePanel) return;
+        sidePanel.classList.toggle('d-none');
+    };
+
+    // Ensure left sidebar (#sidePanel) dropdowns open reliably above page content (desktop & mobile)
+    (function setupSidebarDropdowns() {
+        var sidePanel = document.getElementById('sidePanel');
+        if (!sidePanel) return;
+        sidePanel.style.position = 'relative';
+        sidePanel.style.zIndex = '1050';
+
+        if (window.jQuery) {
+            window.jQuery(sidePanel).find("div.btn-group.dropend").off('mouseenter mouseleave');
+        }
+
+        var buttons = sidePanel.querySelectorAll('.SideBarMenuBtn');
+        buttons.forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var group = btn.closest('.btn-group.dropend');
+                var menu = group ? group.querySelector('.SideBarMenuDropDown') : null;
+                if (!menu) return;
+
+                var isOpen = menu.classList.contains('show');
+                sidePanel.querySelectorAll('.SideBarMenuDropDown.show').forEach(function(m) {
+                    m.classList.remove('show');
+                    m.style.display = '';
+                });
+                sidePanel.querySelectorAll('.SideBarMenuBtn.show').forEach(function(b) {
+                    b.classList.remove('show');
+                    b.setAttribute('aria-expanded', 'false');
+                });
+
+                if (!isOpen) {
+                    menu.classList.add('show');
+                    menu.style.display = 'block';
+                    menu.style.position = 'absolute';
+                    menu.style.top = '0';
+                    menu.style.left = '100%';
+                    menu.style.maxWidth = 'calc(100vw - 56px)';
+                    menu.style.whiteSpace = 'normal';
+                    menu.style.zIndex = '1060';
+                    btn.classList.add('show');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!sidePanel.contains(e.target)) {
+                sidePanel.querySelectorAll('.SideBarMenuDropDown.show').forEach(function(m) {
+                    m.classList.remove('show');
+                    m.style.display = '';
+                });
+                sidePanel.querySelectorAll('.SideBarMenuBtn.show').forEach(function(b) {
+                    b.classList.remove('show');
+                    b.setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
+    })();
 })();
