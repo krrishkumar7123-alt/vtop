@@ -186,6 +186,9 @@
 
         var buttons = sidePanel.querySelectorAll('.SideBarMenuBtn');
         buttons.forEach(function(btn) {
+            // Remove Bootstrap's data-bs-toggle so Popper/Dropdown never fights our handler
+            btn.removeAttribute('data-bs-toggle');
+
             btn.addEventListener('click', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
@@ -204,14 +207,20 @@
                 });
 
                 if (!isOpen) {
+                    var rect = btn.getBoundingClientRect();
                     menu.classList.add('show');
-                    menu.style.display = 'block';
-                    menu.style.position = 'absolute';
-                    menu.style.top = '0';
-                    menu.style.left = '100%';
-                    menu.style.maxWidth = 'calc(100vw - 56px)';
-                    menu.style.whiteSpace = 'normal';
-                    menu.style.zIndex = '1060';
+                    menu.style.setProperty('display', 'block', 'important');
+                    menu.style.setProperty('position', 'fixed', 'important');
+                    menu.style.setProperty('top', rect.top + 'px', 'important');
+                    menu.style.setProperty('left', (rect.right + 2) + 'px', 'important');
+                    menu.style.setProperty('right', 'auto', 'important');
+                    menu.style.setProperty('bottom', 'auto', 'important');
+                    menu.style.setProperty('transform', 'none', 'important');
+                    menu.style.setProperty('max-width', 'calc(100vw - ' + (rect.right + 12) + 'px)', 'important');
+                    menu.style.setProperty('max-height', 'calc(100vh - ' + (rect.top + 12) + 'px)', 'important');
+                    menu.style.setProperty('overflow-y', 'auto', 'important');
+                    menu.style.setProperty('white-space', 'normal', 'important');
+                    menu.style.setProperty('z-index', '99999', 'important');
                     btn.classList.add('show');
                     btn.setAttribute('aria-expanded', 'true');
                 }
