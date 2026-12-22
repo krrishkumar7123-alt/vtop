@@ -4,17 +4,7 @@
   var TOOLBAR_HEIGHT = 52;
 
   function getTabCount() {
-    try {
-      var visited = JSON.parse(sessionStorage.getItem('chromeTbVisited') || '[]');
-      var path = window.location.pathname || '/';
-      if (visited.indexOf(path) === -1) {
-        visited.push(path);
-        sessionStorage.setItem('chromeTbVisited', JSON.stringify(visited));
-      }
-      return Math.max(1, visited.length);
-    } catch (e) {
-      return 1;
-    }
+    return 5;
   }
 
   function getDisplayPath() {
@@ -70,22 +60,21 @@
     toolbar.setAttribute('role', 'region');
     toolbar.setAttribute('aria-label', 'Browser toolbar');
 
-    var securityIcon = isHttps()
-      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>'
-      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>';
+    var securityIcon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="2.5"></circle><line x1="12" y1="8" x2="20" y2="8"></line><line x1="4" y1="16" x2="12" y2="16"></line><circle cx="17" cy="16" r="2.5"></circle></svg>';
 
     var homeIcon = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"></path></svg>';
-    var refreshIcon = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>';
+    var sparkleIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C12.4 7.3 16.7 11.6 22 12C16.7 12.4 12.4 16.7 12 22C11.6 16.7 7.3 12.4 2 12C7.3 11.6 11.6 7.3 12 2Z"></path></svg>';
+    var refreshIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>';
     var moreIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg>';
     var copyIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
 
     toolbar.innerHTML =
       '<button type="button" class="chrome-tb-btn" id="chromeTbHomeBtn" title="Home" aria-label="Home">' + homeIcon + '</button>' +
       '<div class="chrome-tb-url-bar" title="' + window.location.href + '">' +
-        '<span class="chrome-tb-security-icon" title="' + (isHttps() ? 'Connection is secure (HTTPS)' : 'Not secure (HTTP)') + '">' + securityIcon + '</span>' +
-        '<span class="chrome-tb-url-text" id="chromeTbUrlText"></span>' +
+        '<span class="chrome-tb-security-icon" title="Site information">' + securityIcon + '</span>' +
+        '<input type="text" class="chrome-tb-url-input" id="chromeTbUrlInput" aria-label="Address bar" spellcheck="false" autocomplete="off">' +
       '</div>' +
-      '<button type="button" class="chrome-tb-btn" id="chromeTbRefreshBtn" title="Reload" aria-label="Reload">' + refreshIcon + '</button>' +
+      '<button type="button" class="chrome-tb-btn" id="chromeTbRefreshBtn" title="Reload" aria-label="Reload">' + sparkleIcon + '</button>' +
       '<button type="button" class="chrome-tb-btn" id="chromeTbTabsBtn" title="Tabs" aria-label="Open tabs">' +
         '<span class="chrome-tb-tab-box" id="chromeTbTabCount">' + getTabCount() + '</span>' +
       '</button>' +
@@ -99,7 +88,25 @@
       '</div>';
 
     document.body.insertBefore(toolbar, document.body.firstChild);
-    document.getElementById('chromeTbUrlText').textContent = getDisplayUrl();
+    var urlInput = document.getElementById('chromeTbUrlInput');
+    urlInput.value = getDisplayUrl();
+
+    urlInput.addEventListener('focus', function () {
+      setTimeout(function () {
+        urlInput.select();
+      }, 0);
+    });
+
+    urlInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === 'Escape') {
+        e.preventDefault();
+        urlInput.blur();
+      }
+    });
+
+    urlInput.addEventListener('blur', function () {
+      urlInput.value = getDisplayUrl();
+    });
 
     function goHome() {
       window.location.href = '/';
