@@ -1,0 +1,200 @@
+/* Chrome Android-inspired Mobile Browser Toolbar */
+:root {
+  --chrome-toolbar-height: 52px;
+}
+
+#chrome-browser-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--chrome-toolbar-height);
+  background-color: #202124;
+  color: #e8eaed;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  z-index: 10050;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+#chrome-browser-toolbar * {
+  box-sizing: border-box;
+}
+
+.chrome-tb-btn {
+  background: transparent;
+  border: none;
+  color: #e8eaed;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.chrome-tb-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.chrome-tb-btn:active {
+  background-color: rgba(255, 255, 255, 0.18);
+  transform: scale(0.94);
+}
+
+.chrome-tb-url-bar {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  background-color: #3c4048;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: #e8eaed;
+  transition: background-color 0.2s ease;
+}
+
+.chrome-tb-url-bar:hover {
+  background-color: #444952;
+}
+
+.chrome-tb-security-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #bdc1c6;
+  flex-shrink: 0;
+}
+
+.chrome-tb-url-text {
+  font-size: 14px;
+  line-height: 1.2;
+  color: #e8eaed;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.chrome-tb-refresh-spin svg {
+  animation: chromeTbSpin 0.55s ease-in-out;
+}
+
+@keyframes chromeTbSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.chrome-tb-tab-box {
+  width: 19px;
+  height: 19px;
+  border: 1.8px solid #e8eaed;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #e8eaed;
+}
+
+.chrome-tb-menu-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.chrome-tb-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 170px;
+  background-color: #292a2d;
+  border: 1px solid #3c4043;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  padding: 6px 0;
+  z-index: 10060;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+
+.chrome-tb-dropdown.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.chrome-tb-menu-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #e8eaed;
+  font-size: 14px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.chrome-tb-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+.chrome-tb-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background-color: #323232;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 10070;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.chrome-tb-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Shift existing VTOP fixed-top header below the Chrome toolbar */
+body.has-chrome-toolbar #vtopOpenPageHeader.fixed-top,
+body.has-chrome-toolbar #vtopHeader.fixed-top {
+  top: var(--chrome-toolbar-height) !important;
+}
+
+@media (min-width: 768px) {
+  #chrome-browser-toolbar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .chrome-tb-url-bar {
+    padding: 0 14px;
+  }
+}
